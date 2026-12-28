@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "kind": "policy",
+  "status": "draft",
+  "lane": "generic",
+  "description": "Check one synthetic Markdown addition against the trusted base.",
+  "environments": [
+    {
+      "id": "offline",
+      "allow_production": false
+    }
+  ],
+  "build_identity": {
+    "required": [
+      "base_sha",
+      "head_sha",
+      "python_version",
+      "git_version"
+    ],
+    "observed": null,
+    "verification": "Use the trusted base as HEAD and provide the full proposed commit ID in PR_HEAD."
+  },
+  "prerequisites": [
+    "Use Python 3 and Git. Both commits must be available locally."
+  ],
+  "drivers": [
+    {
+      "id": "python",
+      "version_from": "python3 --version",
+      "scope": "Read the proposed Git objects without checking them out."
+    }
+  ],
+  "commands": [
+    {
+      "id": "markdown",
+      "cwd": ".",
+      "argv": [
+        "python3",
+        "-I",
+        ".github/check_markdown.py"
+      ],
+      "driver": "python",
+      "network": "fixture_only"
+    }
+  ],
+  "fixtures": {
+    "setup": "Provide the approved document as the only addition in the proposed commit.",
+    "idempotent": true,
+    "cleanup": "No working tree changes are made.",
+    "verified": false
+  },
+  "features": [
+    {
+      "id": "document",
+      "criticality": "critical",
+      "automation": "planned",
+      "scenarios": [
+        "sample"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sample",
+      "feature": "document",
+      "criticality": "critical",
+      "automation": "planned",
+      "command": "markdown",
+      "environment": "offline",
+      "do": "Compare the proposed tree to the trusted base and validate the added document.",
+      "expect": "Exit zero only for the approved path, mode, length, UTF-8 heading and digest.",
+      "do_not": "Do not execute files from the proposed commit.",
+      "evidence": [
+        "base_sha",
+        "head_sha",
+        "exit_code"
+      ]
+    }
+  ],
+  "coverage": {
+    "inventory_complete": false,
+    "denominator": "Declared document scenarios",
+    "declared_automated_critical_features": 0,
+    "declared_critical_features": 1,
+    "declared_percentage": null,
+    "verified_percentage": null
+  },
+  "evidence_requirements": {
+    "case_statuses": [
+      "pass",
+      "fail",
+      "blocked",
+      "not_run",
+      "scope_limited"
+    ],
+    "bind": [
+      "base_sha",
+      "head_sha",
+      "policy_sha256",
+      "scenario_sha256"
+    ],
+    "retention_days": null,
+    "redact": [
+      "tokens",
+      "personal_data"
+    ]
+  },
+  "limitations": [
+    "This draft does not certify a live workflow run."
+  ],
+  "unresolved": [
+    "Verify the workflow on the authorized pull request and confirm evidence retention."
+  ]
+}

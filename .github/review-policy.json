@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "description": "Disabled review policy for a synthetic Markdown sample.",
+  "repository": {
+    "full_name": "chrystiamjr/grci-public-pilot",
+    "id": 1515255362
+  },
+  "enrollment": {
+    "mode": "disabled",
+    "publication_owner": "local"
+  },
+  "rules": {
+    "instructions": [
+      "docs/validation-contract.md"
+    ],
+    "path_rules": [],
+    "metrics": {},
+    "exceptions": []
+  },
+  "checks": {
+    "analysis_prerequisites": [],
+    "merge_required_source": "github_rules_and_branch_protection",
+    "optional": [
+      "validation-contract"
+    ]
+  },
+  "spec_context": {
+    "roots": [
+      "docs"
+    ],
+    "declarations": [
+      "Spec:"
+    ]
+  },
+  "validation": {
+    "kind": "policy",
+    "path": "docs/testing/validation-policy.json",
+    "presence_check": "advisory"
+  },
+  "ai": {
+    "provider": "claude",
+    "profile": "claude-production-baseline",
+    "max_completed_rounds": 4,
+    "verification_mode": "preserve_current_rollout"
+  }
+}
