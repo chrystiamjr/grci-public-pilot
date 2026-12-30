@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "description": "Disabled review policy for a synthetic Markdown sample.",
+  "description": "Shadow review policy for a synthetic Markdown sample.",
   "repository": {
     "full_name": "chrystiamjr/grci-public-pilot",
     "id": 1515255362
   },
   "enrollment": {
-    "mode": "disabled",
+    "mode": "shadow",
     "publication_owner": "local"
   },
   "rules": {
@@ -38,8 +38,8 @@
     "presence_check": "advisory"
   },
   "ai": {
-    "provider": "claude",
-    "profile": "claude-production-baseline",
+    "provider": "agy",
+    "profile": "ac023-agy-1.5.30-gemini-4-neon-low",
     "max_completed_rounds": 4,
     "verification_mode": "preserve_current_rollout"
   }
